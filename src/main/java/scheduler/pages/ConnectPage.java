@@ -1,4 +1,4 @@
-package soccer.pages;
+package scheduler.pages;
 
 import java.util.ArrayList;
 
@@ -12,15 +12,15 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import soccer.DB;
-import soccer.MainFrame;
-import soccer.model.League;
+import scheduler.DB;
+import scheduler.MainFrame;
+import scheduler.model.ConnectPage;
 
-public class LeaguePages {
+public class ConnectPage {
 
 
     public static void showLeagueListPage (Stage stage) {       
-        ArrayList<League> leagues = DB.loadLeagues();
+        ArrayList<ConnectPage> leagues = DB.loadLeagues();
         
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
@@ -49,7 +49,7 @@ public class LeaguePages {
                 showLeagueListPage(stage);
             });
 
-            League league = leagues.get(i);
+            ConnectPage league = leagues.get(i);
 
             Label idBody = new Label("" + league.getLeagueId());
             idBody.setFont(MainFrame.TABLE_BODY_FONT);
@@ -136,7 +136,7 @@ public class LeaguePages {
 
 
     public static void showModifyLeague (Stage stage, int leagueId) {       
-        League league = DB.loadLeague(leagueId);
+        ConnectPage league = DB.loadLeague(leagueId);
 
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);

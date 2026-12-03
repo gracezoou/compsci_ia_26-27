@@ -1,8 +1,12 @@
-module ia_demo.soccer {
+module ia_demo.scheduler {
     requires javafx.controls;
     requires transitive javafx.graphics;
     requires java.sql;
-    exports soccer;
-    exports soccer.model;
-    exports soccer.pages;
+    requires com.google.api.services.sheets;
+    requires google.api.client;
+    requires com.google.api.client;
+    requires com.google.api.client.json.gson;
+    exports scheduler;
+    exports scheduler.model;
+    exports scheduler.pages;
 }
