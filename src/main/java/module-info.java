@@ -1,4 +1,4 @@
-module ia_demo.scheduler {
+module scheduler {
     requires javafx.controls;
     requires transitive javafx.graphics;
     requires com.google.api.services.sheets;
@@ -6,6 +6,6 @@ module ia_demo.scheduler {
     requires com.google.api.client;
     requires com.google.api.client.json.gson;
     exports scheduler;
-    exports scheduler.model;
+    // exports scheduler.model;
     exports scheduler.pages;
 }
