@@ -12,7 +12,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import scheduler.DB;
+// import scheduler.DB;
 import scheduler.MainFrame;
 import scheduler.model.ConnectPage;
 
@@ -20,7 +20,7 @@ public class ConnectPage {
 
 
     public static void showLeagueListPage (Stage stage) {       
-        ArrayList<ConnectPage> leagues = DB.loadLeagues();
+        // ArrayList<ConnectPage> leagues = DB.loadLeagues();
         
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
@@ -45,7 +45,7 @@ public class ConnectPage {
 
             Button btDelete = new Button("Delete");
             btDelete.setOnAction(e-> {
-                DB.deleteLeague(leagueId);
+                // DB.deleteLeague(leagueId);
                 showLeagueListPage(stage);
             });
 
@@ -108,7 +108,7 @@ public class ConnectPage {
 
         Button btAddLeague = new Button("Add");
         btAddLeague.setOnAction(e -> {
-            DB.insertLeague(txtName.getText());
+            // DB.insertLeague(txtName.getText());
             showLeagueListPage(stage);
         });
         
@@ -136,7 +136,7 @@ public class ConnectPage {
 
 
     public static void showModifyLeague (Stage stage, int leagueId) {       
-        ConnectPage league = DB.loadLeague(leagueId);
+        // ConnectPage league = DB.loadLeague(leagueId);
 
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
@@ -162,7 +162,7 @@ public class ConnectPage {
         Button btModifyLeague = new Button("Modify");
         btModifyLeague.setOnAction(e -> {
             league.setLeagueName(txtName.getText());
-            DB.updateLeague(league);
+            // DB.updateLeague(league);
             showLeagueListPage(stage);
         });
         
