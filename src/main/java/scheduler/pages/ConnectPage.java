@@ -32,8 +32,9 @@ public class ConnectPage {
         btLoad.setOnAction(e -> {
                 String link = txtLink.getText();
                 if (link.contains("docs.google.com/spreadsheets/d/")) {
+                    errorLabel.setText("");
                 } else {
-                    errorLabel.setText("Error: that is not a Google Sheet link.");
+                    errorLabel.setText("Error: That link is not a Google Sheet. Check the link and try again.");
                 }
         });
 
@@ -46,9 +47,13 @@ public class ConnectPage {
         pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0,0,30,0));
 
+        Label step1 = new Label("1. Make a Google Sheet with two tabs: \"Assignments\" with columns (Name, Class, Type, Due Date,\nand Est. Minutes) and \"Frees\" with columns (Date, Start, and End). Enter free time only up to your\nbedtime");
+        Label step2 = new Label("2. Click Share → General access → \"Anyone with the link\" → viewer");
+        Label step3 = new Label("3. Copy the link and paste it below");
+
         VBox vb = new VBox();
         vb.setAlignment(Pos.TOP_CENTER);
-        vb.getChildren().addAll(pageTitle, gp, hbox, errorLabel);
+        vb.getChildren().addAll(pageTitle, step1, step2, step3, gp, hbox, errorLabel);
 
         Scene scene = new Scene(vb);
 
