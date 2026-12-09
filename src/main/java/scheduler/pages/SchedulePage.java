@@ -9,7 +9,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import scheduler.MainFrame;
+import scheduler.MainApp;
 
 
 public class SchedulePage {
@@ -43,7 +43,7 @@ public class SchedulePage {
         Button btChangeSheet = new Button("Change Sheet");
 
         Label pageTitle = new Label("Week of Dec 14, 2026");
-        pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
+        pageTitle.setFont(MainApp.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0,0,30,0));
 
         HBox hboxWeek = new HBox();

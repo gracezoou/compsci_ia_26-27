@@ -12,7 +12,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import scheduler.pages.ConnectPage;
 
-public class MainFrame extends Application {
+public class MainApp extends Application {
     public static final Font PAGE_HEADING_FONT = new Font("vividly", 28);
     public static final Font TABLE_HEADING_FONT = new Font("vividly", 24);
     public static final Font TABLE_BODY_FONT = new Font("vividly", 22);

@@ -10,7 +10,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import scheduler.MainFrame;
+import scheduler.MainApp;
 
 
 public class ConnectPage {
@@ -21,7 +21,7 @@ public class ConnectPage {
         gp.setVgap(10);
 
         Label labelLink = new Label("Google Sheet link");
-        labelLink.setFont(MainFrame.TABLE_HEADING_FONT);
+        labelLink.setFont(MainApp.TABLE_HEADING_FONT);
         gp.add(labelLink, 0, 0);
 
         TextField txtLink = new TextField();
@@ -45,7 +45,7 @@ public class ConnectPage {
         hbox.getChildren().addAll(btLoad);
 
         Label pageTitle = new Label("Setup (first time only)");
-        pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
+        pageTitle.setFont(MainApp.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0,0,30,0));
 
         Label step1 = new Label("1. Make a Google Sheet with two tabs: \"Assignments\" with columns (Name, Class, Type, Due Date,\nand Est. Minutes) and \"Frees\" with columns (Date, Start, and End). Enter free time only up to your\nbedtime");
