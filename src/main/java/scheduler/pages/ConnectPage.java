@@ -33,6 +33,7 @@ public class ConnectPage {
                 String link = txtLink.getText();
                 if (link.contains("docs.google.com/spreadsheets/d/")) {
                     errorLabel.setText("");
+                    SchedulePage.showSchedulePage(stage);
                 } else {
                     errorLabel.setText("Error: That link is not a Google Sheet. Check the link and try again.");
                 }
