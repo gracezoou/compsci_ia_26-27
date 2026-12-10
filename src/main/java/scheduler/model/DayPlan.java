@@ -1,5 +1,10 @@
 package scheduler.model;
 
-public class DayPlan {
+import java.time.LocalDate;
+import java.util.ArrayList;
 
+public class DayPlan {
+    private LocalDate date; 
+    private ArrayList<StudySession> = new ArrayList; 
+    
 }

@@ -33,4 +33,28 @@ public class Task implements Comparable<Task> {
         }
         return dueDate.compareTo(other.dueDate);
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public TaskType getType() {
+        return type;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public int getEstMinutes() {
+        return estMinutes;
+    }
+
+    public int getRemaining() {
+        return remaining;
+    }
 }
