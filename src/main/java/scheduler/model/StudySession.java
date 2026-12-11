@@ -46,5 +46,4 @@ public class StudySession {
     public int getPart() {
         return part;
     }
-
 }
