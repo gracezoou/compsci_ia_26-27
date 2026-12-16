@@ -1,5 +1,6 @@
 package scheduler.model;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -14,5 +15,22 @@ public class FreeBlock {
         this.start = start; 
         this.end = end; 
         this.used = 0;
+    }
+
+    public int minutesLeft() {
+        int total = (int) Duration.between(start, end).toMinutes();
+        return total - used;
+    }
+
+    public LocalTime nextStart() {
+        return start.plusMinutes(used);
+    }
+
+    public void use(int minutes) {
+        used = used + minutes;
+    }
+
+    public LocalDate getDate() {
+        return date;
     }
 }

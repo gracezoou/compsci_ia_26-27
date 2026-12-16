@@ -9,7 +9,7 @@ public class DayPlan {
 
     public DayPlan(LocalDate date) {
         this.date = date; 
-        ArrayList<StudySession> session = new ArrayList<>();
+        sessions = new ArrayList<>();
     }
 
     public void add(StudySession s) {
