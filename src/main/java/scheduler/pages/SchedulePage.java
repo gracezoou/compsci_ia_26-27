@@ -24,7 +24,7 @@ public class SchedulePage {
     public static void showSchedulePage (Stage stage, LocalDate shownDate) {       
         LocalDate monday = shownDate.with(DayOfWeek.MONDAY);
         GridPane gp = new GridPane();
-        gp.setAlignment(Pos.TOP_CENTER);
+        gp.setAlignment(Pos.TOP_LEFT);
         gp.setHgap(20);
         gp.setVgap(10);
 
@@ -53,7 +53,7 @@ public class SchedulePage {
 
         Label pageTitle = new Label("Week of " + monday.format(DateTimeFormatter.ofPattern("MMM d, yyyy")));
         pageTitle.setFont(MainApp.PAGE_HEADING_FONT);
-        pageTitle.setPadding(new Insets(0,0,30,0));
+        pageTitle.setPadding(new Insets(0,10,0,10));
 
         btMon.setOnAction(e -> showSchedulePage(stage, monday));
         btTue.setOnAction(e -> showSchedulePage(stage, monday.plusDays(1)));
@@ -69,16 +69,17 @@ public class SchedulePage {
         btResync.setOnAction(e -> labelSynced.setText("Last synced: just now"));
         btChangeSheet.setOnAction(e -> ConnectPage.showConnectPage(stage));
 
-        HBox hboxWeek = new HBox();
-        hboxWeek.setAlignment(Pos.TOP_CENTER);
+        HBox hboxWeek = new HBox(15);
+        hboxWeek.setAlignment(Pos.CENTER_LEFT);
         hboxWeek.getChildren().addAll(btPrev, pageTitle, btNext, labelSynced);
 
-        HBox hboxDays = new HBox();
-        hboxDays.setAlignment(Pos.TOP_CENTER);
+        HBox hboxDays = new HBox(5);
+        hboxDays.setAlignment(Pos.CENTER_LEFT);
         hboxDays.getChildren().addAll(btMon, btTue, btWed, btThu, btFri, btSat, btSun, btResync);
 
-        VBox vb = new VBox();
-        vb.setAlignment(Pos.TOP_CENTER);
+        VBox vb = new VBox(15);
+        vb.setAlignment(Pos.TOP_LEFT);
+        vb.setPadding(new Insets(20,40,20,40));
         vb.getChildren().addAll(hboxWeek, hboxDays, dayTitle, gp, catchUpTitle, btChangeSheet);
 
         Scene scene = new Scene(vb);
