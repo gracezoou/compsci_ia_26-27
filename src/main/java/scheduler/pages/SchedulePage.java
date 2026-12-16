@@ -1,5 +1,9 @@
 package scheduler.pages;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,7 +17,12 @@ import scheduler.MainApp;
 
 
 public class SchedulePage {
-    public static void showSchedulePage (Stage stage) {       
+    public static void showSchedulePage (Stage stage) {
+        showSchedulePage(stage, LocalDate.now());
+    }
+
+    public static void showSchedulePage (Stage stage, LocalDate shownDate) {       
+        LocalDate monday = shownDate.with(DayOfWeek.MONDAY);
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
         gp.setHgap(20);
@@ -29,33 +38,33 @@ public class SchedulePage {
         Button btNext = new Button(">");
         Label labelSynced = new Label("Last synced: Dec 15, 4:02 PM");
 
-        Button btMon = new Button("Mon 14 (min of work)");
-        Button btTue = new Button("Tues 15 (min of work)");
-        Button btWed = new Button("Wed 16 (min of work)");
-        Button btThu = new Button("Thurs 17 (min of work)");
-        Button btFri = new Button("Fri 18 (min of work)");
-        Button btSat = new Button("Sat 19 (min of work)");
-        Button btSun = new Button("Sun 20 (min of work)");
+        Button btMon = new Button("Mon " + monday.getDayOfMonth() + " (min of work)");
+        Button btTue = new Button("Tues " + monday.plusDays(1).getDayOfMonth() + " (min of work)");
+        Button btWed = new Button("Wed " + monday.plusDays(2).getDayOfMonth() + " (min of work)");
+        Button btThu = new Button("Thurs " + monday.plusDays(3).getDayOfMonth() + " (min of work)");
+        Button btFri = new Button("Fri " + monday.plusDays(4).getDayOfMonth() + " (min of work)");
+        Button btSat = new Button("Sat " + monday.plusDays(5).getDayOfMonth() + " (min of work)");
+        Button btSun = new Button("Sun " + monday.plusDays(6).getDayOfMonth() + " (min of work)");
         Button btResync = new Button("Re-sync");
 
-        Label dayTitle = new Label("Tuesday, Dec 15");
+        Label dayTitle = new Label(shownDate.format(DateTimeFormatter.ofPattern("EEEE, MMM d")));
         Label catchUpTitle = new Label("Catch-up bin");
         Button btChangeSheet = new Button("Change Sheet");
 
-        Label pageTitle = new Label("Week of Dec 14, 2026");
+        Label pageTitle = new Label("Week of " + monday.format(DateTimeFormatter.ofPattern("MMM d, yyyy")));
         pageTitle.setFont(MainApp.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0,0,30,0));
 
-        btMon.setOnAction(e -> dayTitle.setText("Monday, Dec 14"));
-        btTue.setOnAction(e -> dayTitle.setText("Tuesday, Dec 15"));
-        btWed.setOnAction(e -> dayTitle.setText("Wednesday, Dec 16"));
-        btThu.setOnAction(e -> dayTitle.setText("Thursday, Dec 17"));
-        btFri.setOnAction(e -> dayTitle.setText("Friday, Dec 18"));
-        btSat.setOnAction(e -> dayTitle.setText("Saturday, Dec 19"));
-        btSun.setOnAction(e -> dayTitle.setText("Sunday, Dec 20"));
+        btMon.setOnAction(e -> showSchedulePage(stage, monday));
+        btTue.setOnAction(e -> showSchedulePage(stage, monday.plusDays(1)));
+        btWed.setOnAction(e -> showSchedulePage(stage, monday.plusDays(2)));
+        btThu.setOnAction(e -> showSchedulePage(stage, monday.plusDays(3)));
+        btFri.setOnAction(e -> showSchedulePage(stage, monday.plusDays(4)));
+        btSat.setOnAction(e -> showSchedulePage(stage, monday.plusDays(5)));
+        btSun.setOnAction(e -> showSchedulePage(stage, monday.plusDays(6)));
 
-        btPrev.setOnAction(e -> pageTitle.setText("Week of Dec 7, 2026"));
-        btNext.setOnAction(e -> pageTitle.setText("Week of Dec 21, 2026"));
+        btPrev.setOnAction(e -> showSchedulePage(stage, shownDate.minusWeeks(1)));
+        btNext.setOnAction(e -> showSchedulePage(stage, shownDate.plusWeeks(1)));
 
         btResync.setOnAction(e -> labelSynced.setText("Last synced: just now"));
         btChangeSheet.setOnAction(e -> ConnectPage.showConnectPage(stage));
