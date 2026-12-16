@@ -46,6 +46,20 @@ public class SchedulePage {
         pageTitle.setFont(MainApp.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0,0,30,0));
 
+        btMon.setOnAction(e -> dayTitle.setText("Monday, Dec 14"));
+        btTue.setOnAction(e -> dayTitle.setText("Tuesday, Dec 15"));
+        btWed.setOnAction(e -> dayTitle.setText("Wednesday, Dec 16"));
+        btThu.setOnAction(e -> dayTitle.setText("Thursday, Dec 17"));
+        btFri.setOnAction(e -> dayTitle.setText("Friday, Dec 18"));
+        btSat.setOnAction(e -> dayTitle.setText("Saturday, Dec 19"));
+        btSun.setOnAction(e -> dayTitle.setText("Sunday, Dec 20"));
+
+        btPrev.setOnAction(e -> pageTitle.setText("Week of Dec 7, 2026"));
+        btNext.setOnAction(e -> pageTitle.setText("Week of Dec 21, 2026"));
+
+        btResync.setOnAction(e -> labelSynced.setText("Last synced: just now"));
+        btChangeSheet.setOnAction(e -> ConnectPage.showConnectPage(stage));
+
         HBox hboxWeek = new HBox();
         hboxWeek.setAlignment(Pos.TOP_CENTER);
         hboxWeek.getChildren().addAll(btPrev, pageTitle, btNext, labelSynced);

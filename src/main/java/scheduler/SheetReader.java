@@ -29,7 +29,7 @@ public class SheetReader {
     }
 
     public ArrayList<ArrayList<String>> readTab(String range) throws Exception {
-        Sheets service = new Sheets.Builder(GoogleNetHttpTransport.newTrustedTransport(), GsonFactory.getDefaultInstance(), null).setApplicatoinName("Scheduler").build();
+        Sheets service = new Sheets.Builder(GoogleNetHttpTransport.newTrustedTransport(), GsonFactory.getDefaultInstance(), null).setApplicationName("Scheduler").build();
 
         ValueRange response = service.spreadsheets().values().get(sheetid, range).setKey(apiKey).execute();
 
