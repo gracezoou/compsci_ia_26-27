@@ -1,10 +1,13 @@
 package scheduler;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.services.sheets.v4.Sheets;
 import com.google.api.services.sheets.v4.model.ValueRange;
+import scheduler.model.Task;
 
 public class SheetReader {
 
@@ -25,7 +28,7 @@ public class SheetReader {
         }
 
         sheetid = link.substring(start, end);
-        return sheetid; 
+        return sheetid;
     }
 
     public ArrayList<ArrayList<String>> readTab(String range) throws Exception {
@@ -46,7 +49,7 @@ public class SheetReader {
             }
             rows.add(row);
         }
-        return rows; 
+        return rows;
     }
 
     private String cell(ArrayList<String> row, int col) {
@@ -56,4 +59,45 @@ public class SheetReader {
         return "";
     }
 
+    public ArrayList<Task> readAssignments() throws Exception {
+        ArrayList<ArrayList<String>> rows = readTab("Assignments!A2:E");
+        ArrayList<Task> tasks = new ArrayList<Task>();
+
+        for (int i = 0; i < rows.size(); i++) {
+            ArrayList<String> row = rows.get(i);
+            String name = cell(row, 0);
+            String course = cell(row, 1);
+            String typeText = cell(row, 2);
+            String dueText = cell(row, 3);
+            String minutesText = cell(row, 4);
+
+            int rowNumber = i + 2;
+
+            if (name.equals("")) {
+                continue; 
+            }
+
+            if (dueText.equals("") || minutesText.equals("")) {
+                rowErrors.add("Skipped row " + rowNumber);
+                continue; 
+            }
+
+            LocalDate dueDate; 
+            int minutes;
+            try { 
+                dueDate = LocalDate.parse(dueText, DateTimeFormatter.ofPattern("M/d/yyyy"));
+                minutes = Integer.parseInt(minutesText); 
+            } catch (Exception e) {
+                rowErrors.add("Skipped row" + rowNumber);
+                continue;
+            }
+
+            if (minutes <= 0) {
+                rowErrors.add("Skipped row" + rowNumber);
+                continue;
+            }
+         }
+
+        return tasks;
+    }
 }

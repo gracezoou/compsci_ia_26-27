@@ -11,7 +11,7 @@ public class FreeBlock {
     private int used; 
 
     public FreeBlock(LocalDate date, LocalTime start, LocalTime end) {
-        this.date = date;
+        this.date = date; 
         this.start = start; 
         this.end = end; 
         this.used = 0;
