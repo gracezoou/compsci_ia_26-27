@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class FreeBlock {
+public class FreeBlock implements Comparable<FreeBlock> {
     private LocalDate date; 
     private LocalTime start; 
     private LocalTime end; 
@@ -32,5 +32,13 @@ public class FreeBlock {
 
     public LocalDate getDate() {
         return date;
+    }
+
+    @Override
+    public int compareTo(FreeBlock other) {
+        if (date.equals(other.date)) {
+            return start.compareTo(other.start);
+        }
+        return date.compareTo(other.date);
     }
 }
