@@ -3,3 +3,4 @@ config.properties
 desktop.ini
 .vscode
 target
+plan.csv
