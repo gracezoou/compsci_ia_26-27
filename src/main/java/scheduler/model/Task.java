@@ -27,6 +27,7 @@ public class Task implements Comparable<Task> {
         remaining = remaining - minutes; 
     }
 
+    @Override
     public int compareTo(Task other) {
         if (dueDate.equals(other.dueDate)) {
             return other.estMinutes - estMinutes;
