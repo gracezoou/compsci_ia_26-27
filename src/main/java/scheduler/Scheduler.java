@@ -1,7 +1,10 @@
 package scheduler;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.PriorityQueue;
 
 import scheduler.model.FreeBlock;
 import scheduler.model.Plan; 
@@ -15,6 +18,35 @@ public class Scheduler {
 
     public Scheduler() {
         today = LocalDate.now(); 
+    }
+
+    public Plan buildPlan(ArrayList<Task> tasks, ArrayList<FreeBlock> blocks) {
+        Plan plan = new Plan("", LocalDateTime.now());
+
+        ArrayList<FreeBlock> sorted = new ArrayList<>();
+        for (FreeBlock block : blocks) {
+            if (block.getDate().isBefore(today)) {
+                continue;
+            }
+            sorted.add(block);
+        }
+        Collections.sort(sorted);
+
+        PriorityQueue<Task> queue = new PriorityQueue<>();
+        for (Task task : tasks) {
+            queue.add(task);
+        }
+
+        while (!queue.isEmpty()) {
+            Task task = queue.poll();
+            if (task.isAssessment()) {
+                placeStudy(task, sorted, plan);
+            } else {
+                placeRegular(task, sorted, plan);
+            }
+        }
+
+        return plan;
     }
 
     private void placeRegular(Task task, ArrayList<FreeBlock> blocks, Plan plan) {
@@ -41,5 +73,7 @@ public class Scheduler {
             plan.addCatchUp(task, "Not enough time to finish " + task.getName());
         }
     }
-    
+
+    private void placeStudy(Task task, ArrayList<FreeBlock> blocks, Plan plan) {
+    }
 }
