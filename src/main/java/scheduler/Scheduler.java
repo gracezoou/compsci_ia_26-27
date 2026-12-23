@@ -75,5 +75,36 @@ public class Scheduler {
     }
 
     private void placeStudy(Task task, ArrayList<FreeBlock> blocks, Plan plan) {
+        LocalDate lastDay = task.getDueDate().minusDays(2);
+        int part = 1;
+        boolean placed = true;
+
+        while (task.getRemaining() > 0 && placed) {
+            placed = false;
+            LocalDate usedDate = null;
+
+            for (FreeBlock block : blocks) {
+                if (task.getRemaining() == 0) {
+                    break;
+                }
+
+                if (!block.getDate().isAfter(lastDay) && !block.getDate().equals(usedDate)
+                        && block.minutesLeft() > 0) {
+                    int minutes = Math.min(MAX_STUDY, Math.min(task.getRemaining(), block.minutesLeft()));
+                    StudySession s = new StudySession(task, block.getDate(), block.nextStart(), minutes, part);
+                    plan.addSession(s);
+
+                    task.reduce(minutes);
+                    block.use(minutes);
+                    part = part + 1;
+                    usedDate = block.getDate();
+                    placed = true;
+                }
+            }
+        }
+
+        if (task.getRemaining() > 0) {
+            plan.addCatchUp(task, "Not enough free time to study for " + task.getName() + " before " + task.getDueDate());
+        }
     }
 }
