@@ -10,9 +10,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import java.io.FileInputStream;
-import java.util.Properties;
-import scheduler.SheetReader;
 import scheduler.MainApp;
 
 
@@ -37,16 +34,7 @@ public class ConnectPage {
                 if (link.contains("docs.google.com/spreadsheets/d/")) {
                     errorLabel.setText("");
                     try {
-                        Properties props = new Properties();
-                        props.load(new FileInputStream("config.properties"));
-                        String apiKey = props.getProperty("apiKey");
-
-                        SheetReader reader = new SheetReader(apiKey);
-                        reader.extractId(link);
-                        reader.readTab("Assignments!A2:E");
-                        reader.readTab("Frees!A2:C");
-
-                        SchedulePage.showSchedulePage(stage);
+                        MainApp.connect(link);
                     } catch (Exception ex) {
                         errorLabel.setText("Error: Could not load that sheet. Make sure it is shared with \"Anyone with the link\" and has Assignments and Frees tabs.");
                     }

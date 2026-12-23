@@ -23,20 +23,20 @@ public class SheetReader {
     private String sheetid;
     private ArrayList<String> rowErrors;
 
-    public SheetReader(String apiKey) {
+    public SheetReader(String apiKey, String sheetid) {
         this.apiKey = apiKey;
+        this.sheetid = sheetid;
         this.rowErrors = new ArrayList<String>();
     }
 
-    public String extractId(String link) {
+    public static String extractId(String link) {
         int start = link.indexOf("/d/") + 3;
         int end = link.indexOf("/", start);
         if (end == -1) {
             end = link.length();
         }
 
-        sheetid = link.substring(start, end);
-        return sheetid;
+        return link.substring(start, end);
     }
 
     public ArrayList<ArrayList<String>> readTab(String range) throws Exception {
